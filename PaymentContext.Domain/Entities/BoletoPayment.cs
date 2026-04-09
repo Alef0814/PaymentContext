@@ -1,0 +1,45 @@
+using System;
+using PaymentContext.Domain.ValueObjects;
+
+
+namespace PaymentContext.Domain.Entities
+{
+    public class BoletoPayment : Payment
+    {
+        protected BoletoPayment(){ }
+        public BoletoPayment(
+            string barcode, 
+            string boletoNumber , 
+            string transactionCode, 
+            DateTime paidDate, 
+            DateTime expireDate, 
+            decimal total, 
+            decimal totalPaid, 
+            string payer, 
+            Document document, 
+            Address  address, 
+            Email email) : base(
+                paidDate , 
+                expireDate,
+                total,
+                totalPaid,
+                payer, 
+                document, 
+                address, 
+                email)
+        {
+            this.Barcode = barcode;
+            this.BoletoNumber = boletoNumber;
+        }
+
+        public string  Barcode { get;private set; } 
+        public string  BoletoNumber { get; private set; } 
+        
+    }
+}
+
+
+
+
+
+
